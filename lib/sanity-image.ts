@@ -185,9 +185,23 @@ export function sanityImageUrl(
   if (!imageBuilder || !source?.asset) return null;
   try {
     const fit = options?.fit ?? "crop";
+
+    if (fit === "max" || fit === "clip") {
+      // ignoreImageParams() prevents @sanity/image-url from auto-injecting a
+      // `rect=` aspect-ratio crop whenever both width and height are supplied.
+      return imageBuilder
+        .image(source)
+        .ignoreImageParams()
+        .width(width)
+        .height(height)
+        .fit(fit)
+        .auto("format")
+        .url();
+    }
+
     let builder = imageBuilder.image(source).width(width).height(height).fit(fit);
 
-    if (fit === "crop" && !source.hotspot && options?.focalPoint) {
+    if (!source.hotspot && options?.focalPoint) {
       builder = builder.crop("focalpoint").focalPoint(options.focalPoint[0], options.focalPoint[1]);
     }
 
