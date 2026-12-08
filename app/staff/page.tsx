@@ -88,7 +88,7 @@ export default async function StaffDirectoryPage() {
           {staff.length > 0 ? (
             <div className="team-grid">
               {staff.map((person) => {
-                const photo = sanityImageUrl(person.portrait, 600, 600);
+                const photo = sanityImageUrl(person.portrait, 600, 600, { focalPoint: [0.5, 0.2] });
                 const profileHref = person.slug ? `/staff/${person.slug}` : `/about#team`;
                 return (
                   <div className="team-card" key={person._id}>
@@ -99,7 +99,7 @@ export default async function StaffDirectoryPage() {
                           alt={person.portrait?.alt || person.name}
                           fill
                           sizes="(max-width: 760px) 100vw, 33vw"
-                          style={{ objectFit: "cover" }}
+                          style={{ objectFit: "cover", objectPosition: "50% 18%" }}
                         />
                       ) : (
                         <div className="team-card-placeholder">

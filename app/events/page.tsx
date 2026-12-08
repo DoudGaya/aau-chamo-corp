@@ -87,7 +87,7 @@ export default async function EventsPage() {
           {events.length > 0 ? (
             <div className="events-grid">
               {events.map((ev) => {
-                const cover = sanityImageUrl(ev.coverImage, 800, 500);
+                const cover = sanityImageUrl(ev.coverImage, 800, 500, { focalPoint: [0.5, 0.25] });
                 const startDate = ev.dateRange?.startDate ? new Date(ev.dateRange.startDate).toLocaleDateString("en-NG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : null;
                 const startTime = ev.dateRange?.startDate ? new Date(ev.dateRange.startDate).toLocaleTimeString("en-NG", { hour: "2-digit", minute: "2-digit" }) : null;
 
@@ -95,7 +95,7 @@ export default async function EventsPage() {
                   <article className="event-card" key={ev._id}>
                     <div className="event-card-media">
                       {cover ? (
-                        <Image src={cover} alt={ev.coverImage?.alt || ev.title} fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                        <Image src={cover} alt={ev.coverImage?.alt || ev.title} fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "50% 25%" }} />
                       ) : (
                         <div className="event-card-placeholder">
                           <Calendar size={48} strokeWidth={1.5} />

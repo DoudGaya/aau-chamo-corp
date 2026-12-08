@@ -115,8 +115,8 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
   const article = !isPost ? (item as NewsArticle) : null;
   const post = isPost ? (item as PostItem) : null;
 
-  // Thumbnail for card header — compact, not full-bleed
-  const thumbUrl = sanityImageUrl(item.mainImage, 900, 500);
+  // Full uncropped cover image — preserves natural aspect ratio without cutting off faces/logos
+  const thumbUrl = sanityImageUrl(item.mainImage, 1200, 900, { fit: "max" });
 
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -137,7 +137,9 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
     publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 
-  const authorPhoto = post?.author?.portrait ? sanityImageUrl(post.author.portrait, 120, 120) : null;
+  const authorPhoto = post?.author?.portrait
+    ? sanityImageUrl(post.author.portrait, 160, 160, { focalPoint: [0.5, 0.2] })
+    : null;
   const pubDate = item.publishedAt
     ? new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "long", year: "numeric" }).format(new Date(item.publishedAt))
     : null;
@@ -204,21 +206,19 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
           {/* Main column */}
           <article className="article-main">
 
-            {/* Optional cover image — tasteful, constrained */}
+            {/* Optional cover image — full uncropped editorial frame */}
             {thumbUrl && (
-              <div className="article-cover">
-                <Image
+              <figure className="article-cover">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={thumbUrl}
                   alt={item.mainImage?.alt || item.title}
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, 760px"
-                  style={{ objectFit: "cover" }}
+                  className="article-cover-img"
                 />
                 {item.mainImage?.alt && (
                   <figcaption className="article-cover-caption">{item.mainImage.alt}</figcaption>
                 )}
-              </div>
+              </figure>
             )}
 
             {/* Author card for guides */}
@@ -226,7 +226,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
               <div className="article-author-card">
                 {authorPhoto ? (
                   <div className="article-author-avatar">
-                    <Image src={authorPhoto} alt={post.author.name} fill style={{ objectFit: "cover" }} />
+                    <Image src={authorPhoto} alt={post.author.name} fill style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
                   </div>
                 ) : (
                   <div className="article-author-avatar article-author-avatar--placeholder">
@@ -293,7 +293,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 14 }}>
                   {authorPhoto ? (
                     <div style={{ width: 48, height: 48, borderRadius: 2, overflow: "hidden", position: "relative", flexShrink: 0 }}>
-                      <Image src={authorPhoto} alt={post.author.name} fill style={{ objectFit: "cover" }} />
+                      <Image src={authorPhoto} alt={post.author.name} fill style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
                     </div>
                   ) : (
                     <div style={{ width: 48, height: 48, borderRadius: 2, background: "var(--paper)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>

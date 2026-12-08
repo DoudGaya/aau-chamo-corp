@@ -171,10 +171,27 @@ export type ActivityHighlight = {
   featured?: boolean;
 };
 
-export function sanityImageUrl(source: SanityImage | undefined, width: number, height: number): string | null {
+export type SanityImageOptions = {
+  fit?: "crop" | "max" | "clip";
+  focalPoint?: [number, number];
+};
+
+export function sanityImageUrl(
+  source: SanityImage | undefined,
+  width: number,
+  height: number,
+  options?: SanityImageOptions,
+): string | null {
   if (!imageBuilder || !source?.asset) return null;
   try {
-    return imageBuilder.image(source).width(width).height(height).fit("crop").auto("format").url();
+    const fit = options?.fit ?? "crop";
+    let builder = imageBuilder.image(source).width(width).height(height).fit(fit);
+
+    if (fit === "crop" && !source.hotspot && options?.focalPoint) {
+      builder = builder.crop("focalpoint").focalPoint(options.focalPoint[0], options.focalPoint[1]);
+    }
+
+    return builder.auto("format").url();
   } catch {
     return null;
   }

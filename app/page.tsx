@@ -155,7 +155,7 @@ export default async function Home() {
             </div>
             <div className="activities-grid">
               {activities.map((act: ActivityHighlight, index: number) => {
-                const imgUrl = sanityImageUrl(act.image, 800, 500) || act.imageUrl || "/images/activity-cargo-ramp.jpg";
+                const imgUrl = sanityImageUrl(act.image, 800, 500, { focalPoint: [0.5, 0.25] }) || act.imageUrl || "/images/activity-cargo-ramp.jpg";
                 const code = act.code || String(index + 1).padStart(2, "0");
 
                 return (
@@ -246,7 +246,7 @@ export default async function Home() {
             </div>
             <div className="partners-grid">
               {partners.map((partner: PartnerItem, index: number) => {
-                const logoUrl = sanityImageUrl(partner.logo, 240, 80);
+                const logoUrl = sanityImageUrl(partner.logo, 360, 140, { fit: "max" });
                 return (
                   <article className="partner-card" key={partner._id}>
                     <div>
@@ -260,8 +260,8 @@ export default async function Home() {
                         )}
                       </div>
                       {logoUrl && (
-                        <div style={{ marginBottom: 14 }}>
-                          <Image src={logoUrl} alt={partner.name} width={120} height={36} style={{ objectFit: "contain" }} />
+                        <div className="partner-logo-wrap">
+                          <Image src={logoUrl} alt={partner.name} fill sizes="160px" style={{ objectFit: "contain", objectPosition: "left center" }} />
                         </div>
                       )}
                       {partner.category && (
@@ -312,7 +312,7 @@ export default async function Home() {
             </div>
             <div className="licenses-grid">
               {licenses.map((lic: RegulatoryLicenseItem) => {
-                const badgeUrl = sanityImageUrl(lic.badge, 200, 200);
+                const badgeUrl = sanityImageUrl(lic.badge, 280, 160, { fit: "max" });
                 return (
                   <article className="license-card" key={lic._id}>
                     <div>
@@ -330,7 +330,7 @@ export default async function Home() {
                       </div>
                       {badgeUrl && (
                         <div className="license-badge-wrap">
-                          <Image src={badgeUrl} alt={lic.title} width={80} height={80} style={{ objectFit: "contain" }} />
+                          <Image src={badgeUrl} alt={lic.title} fill sizes="140px" style={{ objectFit: "contain", objectPosition: "left center" }} />
                         </div>
                       )}
                       <h3>{lic.title}</h3>
@@ -378,7 +378,7 @@ export default async function Home() {
                   .slice(0, 2)
                   .join("")
                   .toUpperCase();
-                const avatarUrl = sanityImageUrl(t.avatar, 96, 96);
+                const avatarUrl = sanityImageUrl(t.avatar, 128, 128, { focalPoint: [0.5, 0.2] });
 
                 return (
                   <article className="testimonial-card" key={t._id}>
@@ -433,7 +433,7 @@ export default async function Home() {
             </div>
             <div className="events-grid">
               {upcomingEvents.map((ev: EventItem) => {
-                const cover = sanityImageUrl(ev.coverImage, 800, 500);
+                const cover = sanityImageUrl(ev.coverImage, 800, 500, { focalPoint: [0.5, 0.25] });
                 const startDate = ev.dateRange?.startDate ? new Date(ev.dateRange.startDate).toLocaleDateString("en-NG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : null;
                 return (
                   <article className="event-card" key={ev._id}>

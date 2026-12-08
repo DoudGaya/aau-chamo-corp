@@ -34,7 +34,7 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
       {/* Gallery Cards Grid */}
       <div className="gallery-showcase-grid">
         {filteredItems.map((item) => {
-          const image = sanityImageUrl(item.image, 1000, 750);
+          const image = sanityImageUrl(item.image, 1000, 750, { focalPoint: [0.5, 0.25] });
           return (
             <div
               key={item._id}
@@ -86,9 +86,9 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
               <X size={24} />
             </button>
             <div className="gallery-lightbox-image">
-              {sanityImageUrl(activeItem.image, 1600, 1100) ? (
+              {sanityImageUrl(activeItem.image, 1600, 1200, { fit: "max" }) ? (
                 <Image
-                  src={sanityImageUrl(activeItem.image, 1600, 1100)!}
+                  src={sanityImageUrl(activeItem.image, 1600, 1200, { fit: "max" })!}
                   alt={activeItem.image?.alt || activeItem.title}
                   fill
                   style={{ objectFit: "contain" }}

@@ -69,7 +69,7 @@ export default async function NewsPage() {
 
           <div className="news-index-list">
             {articles.map((item: NewsArticle, index: number) => {
-              const coverUrl = sanityImageUrl(item.mainImage, 480, 320);
+              const coverUrl = sanityImageUrl(item.mainImage, 640, 420, { focalPoint: [0.5, 0.22] });
               const pub = dateLabel(item.publishedAt);
               const isLead = item.featured || index === 0;
               return (
@@ -84,7 +84,7 @@ export default async function NewsPage() {
                         alt={item.mainImage?.alt || item.title}
                         fill
                         sizes="(max-width: 760px) 100vw, 400px"
-                        style={{ objectFit: "cover" }}
+                        style={{ objectFit: "cover", objectPosition: "50% 22%" }}
                       />
                     </div>
                   )}
@@ -126,7 +126,7 @@ export default async function NewsPage() {
 
             <div className="guides-index-grid">
               {posts.map((post: PostItem) => {
-                const coverUrl = sanityImageUrl(post.mainImage, 480, 300);
+                const coverUrl = sanityImageUrl(post.mainImage, 640, 400, { focalPoint: [0.5, 0.22] });
                 const isTip = post.type === "tip";
                 const pub = dateLabel(post.publishedAt);
                 return (
@@ -138,7 +138,7 @@ export default async function NewsPage() {
                           alt={post.mainImage?.alt || post.title}
                           fill
                           sizes="(max-width: 760px) 100vw, 380px"
-                          style={{ objectFit: "cover" }}
+                          style={{ objectFit: "cover", objectPosition: "50% 22%" }}
                         />
                       </div>
                     )}

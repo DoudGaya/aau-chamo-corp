@@ -106,13 +106,13 @@ export default async function AboutPage() {
           {staff.length > 0 ? (
             <div className="team-grid">
               {staff.map((person) => {
-                const photo = sanityImageUrl(person.portrait, 600, 600);
+                const photo = sanityImageUrl(person.portrait, 600, 600, { focalPoint: [0.5, 0.2] });
                 const profileHref = person.slug ? `/staff/${person.slug}` : undefined;
                 return (
                   <div className="team-card" key={person._id}>
                     <div className="team-card-image">
                       {photo ? (
-                        <Image src={photo} alt={person.portrait?.alt || person.name} fill sizes="(max-width: 760px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+                        <Image src={photo} alt={person.portrait?.alt || person.name} fill sizes="(max-width: 760px) 100vw, 33vw" style={{ objectFit: "cover", objectPosition: "50% 18%" }} />
                       ) : (
                         <div className="team-card-placeholder">
                           <UserCircle2 size={54} strokeWidth={1.5} />
@@ -206,7 +206,7 @@ export default async function AboutPage() {
             </div>
             <div className="partners-grid">
               {partners.map((partner: PartnerItem, index: number) => {
-                const logoUrl = sanityImageUrl(partner.logo, 240, 80);
+                const logoUrl = sanityImageUrl(partner.logo, 360, 140, { fit: "max" });
                 return (
                   <article className="partner-card" key={partner._id}>
                     <div>
@@ -220,8 +220,8 @@ export default async function AboutPage() {
                         )}
                       </div>
                       {logoUrl && (
-                        <div style={{ marginBottom: 14 }}>
-                          <Image src={logoUrl} alt={partner.name} width={120} height={36} style={{ objectFit: "contain" }} />
+                        <div className="partner-logo-wrap">
+                          <Image src={logoUrl} alt={partner.name} fill sizes="160px" style={{ objectFit: "contain", objectPosition: "left center" }} />
                         </div>
                       )}
                       {partner.category && (
@@ -272,7 +272,7 @@ export default async function AboutPage() {
             </div>
             <div className="licenses-grid">
               {licenses.map((lic: RegulatoryLicenseItem) => {
-                const badgeUrl = sanityImageUrl(lic.badge, 200, 200);
+                const badgeUrl = sanityImageUrl(lic.badge, 280, 160, { fit: "max" });
                 return (
                   <article className="license-card" key={lic._id}>
                     <div>
@@ -290,7 +290,7 @@ export default async function AboutPage() {
                       </div>
                       {badgeUrl && (
                         <div className="license-badge-wrap">
-                          <Image src={badgeUrl} alt={lic.title} width={80} height={80} style={{ objectFit: "contain" }} />
+                          <Image src={badgeUrl} alt={lic.title} fill sizes="140px" style={{ objectFit: "contain", objectPosition: "left center" }} />
                         </div>
                       )}
                       <h3>{lic.title}</h3>

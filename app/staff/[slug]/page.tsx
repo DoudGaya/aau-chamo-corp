@@ -105,7 +105,7 @@ export default async function StaffMemberPage({ params }: StaffPageProps) {
     .filter((s) => s._id !== person._id && s.slug)
     .slice(0, 3);
 
-  const photo = sanityImageUrl(person.portrait, 800, 800);
+  const photo = sanityImageUrl(person.portrait, 800, 800, { focalPoint: [0.5, 0.2] });
   const departmentName = formatDepartment(person.department);
   const stationName = person.station || "Kano Corporate Headquarters (KAN)";
 
@@ -413,7 +413,7 @@ export default async function StaffMemberPage({ params }: StaffPageProps) {
 
               <div className="team-grid">
                 {colleagues.map((colleague) => {
-                  const colleaguePhoto = sanityImageUrl(colleague.portrait, 500, 500);
+                  const colleaguePhoto = sanityImageUrl(colleague.portrait, 500, 500, { focalPoint: [0.5, 0.2] });
                   return (
                     <div className="team-card" key={colleague._id}>
                       <div className="team-card-image">
@@ -423,7 +423,7 @@ export default async function StaffMemberPage({ params }: StaffPageProps) {
                             alt={colleague.portrait?.alt || colleague.name}
                             fill
                             sizes="(max-width: 760px) 100vw, 33vw"
-                            style={{ objectFit: "cover" }}
+                            style={{ objectFit: "cover", objectPosition: "50% 18%" }}
                           />
                         ) : (
                           <div className="team-card-placeholder">
